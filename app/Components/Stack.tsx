@@ -1,21 +1,10 @@
-import axios from "axios";
+import { Info } from "@/app/Info";
 import StackClient from "./StackClient";
 
-const Stack = async () => {
-  let stack: string[] = [];
+const Stack = () => {
+  if (Info.stack.length === 0) return null;
 
-  try {
-    const { data } = await axios.get<{ stack?: string[] }>(
-      "http://localhost:3000/API/Info"
-    );
-    stack = data.stack ?? [];
-  } catch (error) {
-    console.error(error);
-  }
-
-  if (stack.length === 0) return null;
-
-  return <StackClient items={stack} />;
+  return <StackClient items={Info.stack} />;
 };
 
 export default Stack;

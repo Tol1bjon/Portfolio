@@ -27,7 +27,7 @@
 
 4. **Hero Section & Info API (`app/API/Info/route.ts`, `app/Components/Section1.tsx`, `app/Components/Section1Client.tsx`, `app/page.tsx`)**
    - Fixed `GET` handler in `app/API/Info/route.ts` serving `Info` from `app/Info.ts`.
-   - `Section1` (Server Component) fetches `http://localhost:3000/API/Info` via `axios.get` + `try / catch` and renders `Section1Client` wrapped in `<Suspense>` in `app/page.tsx` (required by `cacheComponents: true`).
+   - `Section1`, `Section2`, `Stack`, and `Work` now import `Info` directly from `@/app/Info` instead of making self-requests to `http://localhost:3000/API/Info` (fixing `ECONNREFUSED 127.0.0.1:3000` in Vercel production). `app/API/Info/route.ts` is preserved for external consumers.
    - `Section1Client` uses `motion` (`motion/react`) for subtle entrance & button hover, displays `RT` SVG placeholder when `info.avatar` is empty, and wires `Email [E]` (`mailto:`) and `CV [R]` (`/cv.pdf`) with keyboard shortcuts.
 
 5. **Experience / Learning Journey (`app/Info.ts`, `app/Components/Section2.tsx`, `app/Components/Section2Client.tsx`)**

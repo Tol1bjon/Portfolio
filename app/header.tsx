@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-const GITHUB_URL = "https://github.com";
+const GITHUB_URL = "https://github.com/Tol1bjon/";
 
 function Tooltip({ label, shortcut }: { label: string; shortcut: string }) {
   return (

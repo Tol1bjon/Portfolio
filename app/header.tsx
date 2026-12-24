@@ -70,7 +70,7 @@ const Header = () => {
         return;
       }
 
-      if (key === "g") {
+      if (key == "g") {
         lastKeyRef.current = { key: "g", time: now };
         return;
       }
